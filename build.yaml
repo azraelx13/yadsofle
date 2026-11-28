@@ -4,7 +4,7 @@
 ---
 include:
   # Dongle (central) with the YADS screen
-  - board: nice_nano//zmk
+  - board: nice_nano@2.0.0//zmk
     shield: softdong dongle_screen
     artifact-name: softdong_dongle_screen
     # For debugging only:
@@ -17,16 +17,16 @@ include:
     # cmake-args: -DCONFIG_ZMK_STUDIO=y
 
   # Halves as peripherals
-  - board: nice_nano//zmk
+  - board: nice_nano@2.0.0//zmk
     shield: sofle_left
     cmake-args: -DCONFIG_ZMK_SPLIT=y -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=n
     artifact-name: softdong_left
-  - board: nice_nano//zmk
+  - board: nice_nano@2.0.0//zmk
     shield: sofle_right
     cmake-args: -DCONFIG_ZMK_SPLIT=y -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=n
     artifact-name: softdong_right
 
   # Reset firmware (flash to ALL three devices before first use)
-  - board: nice_nano//zmk
+  - board: nice_nano@2.0.0//zmk
     shield: settings_reset
     artifact-name: settings_reset
