@@ -1,0 +1,25 @@
+if SHIELD_SOFTDONG
+
+# Max 16 characters in keyboard name
+config ZMK_KEYBOARD_NAME
+    default "softdong"
+
+config ZMK_SPLIT_ROLE_CENTRAL
+    default y
+
+config ZMK_SPLIT
+    default y
+
+# Number of peripherals the dongle talks to: left + right half
+config ZMK_SPLIT_BLE_CENTRAL_PERIPHERALS
+    default 2
+
+# Peripherals (2) + number of BT profiles (default 5)
+config BT_MAX_CONN
+    default 7
+
+# Same number as BT_MAX_CONN
+config BT_MAX_PAIRED
+    default 7
+
+endif
