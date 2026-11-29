@@ -1,6 +1,6 @@
 #include <dt-bindings/keypaw/rgb_matrix.h>
-#include "softdong_layout.dtsi"
-#include "softdong_rgb_effects.dtsi"
+#include "../softdong/softdong_layout.dtsi"
+#include "../softdong/softdong_rgb_effects.dtsi"
 
 /*
  * Extra shield for the left half: build it together with the upstream shield,
@@ -19,7 +19,7 @@
 
     rgb_matrix: rgb-matrix {
         compatible = "keypaw,rgb-matrix";
-        #binding-cells = <0>;
+        #binding-cells = <2>;
         strip = <&led_strip>;
         physical-layout = <&sofle_physical_layout>;
         mapping = <
