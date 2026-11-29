@@ -1,5 +1,6 @@
 #include <dt-bindings/zmk/matrix_transform.h>
 #include <physical_layouts.dtsi>
+#include <dt-bindings/led/led.h>
 
 /*
  * Dongle (central) for a Sofle. No keys of its own (mock kscan), but it must
@@ -17,6 +18,7 @@
     chosen {
         zmk,kscan = &mock_kscan;
         zmk,physical-layout = &sofle_physical_layout;
+        zmk,underglow = &led_strip;
     };
 
     mock_kscan: mock_kscan_0 {
@@ -37,6 +39,37 @@ RC(2,0) RC(2,1) RC(2,2) RC(2,3) RC(2,4) RC(2,5)                                 
 RC(3,0) RC(3,1) RC(3,2) RC(3,3) RC(3,4) RC(3,5) RC(4,5)         RC(4,6) RC(3,6) RC(3,7) RC(3,8) RC(3,9) RC(3,10) RC(3,11)
                 RC(4,0) RC(4,1) RC(4,2) RC(4,3) RC(4,4)         RC(4,7) RC(4,8) RC(4,9) RC(4,10) RC(4,11)
         >;
+    };
+
+    /*
+     * Encoders live on the halves, but the central (dongle) must know about
+     * them: it replays the sensor events the halves send, using this list.
+     * - Keep the nodes DISABLED here; the halves enable their own encoder.
+     * - The pins are placeholders (never used while disabled).
+     * - ORDER must match the halves (left first, right second); it also
+     *   decides the order of your keymap's sensor-bindings.
+     * - triggers-per-rotation = detents per full turn of your encoder.
+     */
+    left_encoder: encoder_left {
+        compatible = "alps,ec11";
+        a-gpios = <&gpio0 0 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
+        b-gpios = <&gpio0 1 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
+        steps = <80>;
+        status = "disabled";
+    };
+
+    right_encoder: encoder_right {
+        compatible = "alps,ec11";
+        a-gpios = <&gpio0 2 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
+        b-gpios = <&gpio0 3 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
+        steps = <80>;
+        status = "disabled";
+    };
+
+    sensors: sensors {
+        compatible = "zmk,keymap-sensors";
+        sensors = <&left_encoder &right_encoder>;
+        triggers-per-rotation = <20>;
     };
 
     sofle_physical_layout: sofle_physical_layout {
@@ -105,5 +138,50 @@ RC(3,0) RC(3,1) RC(3,2) RC(3,3) RC(3,4) RC(3,5) RC(4,5)         RC(4,6) RC(3,6) 
             , <&key_physical_attrs 100 100 1200  430 0 0 0>
             , <&key_physical_attrs 100 100 1300  430 0 0 0>
             ;
+    };
+};
+
+/*
+ * PLACEHOLDER LED strip. The dongle has no LEDs, but ZMK's &rgb_ug keys are
+ * handled by the central, which tracks the RGB state and syncs it to the
+ * halves. For that, the central needs underglow enabled, which needs a strip.
+ *
+ * - Uses spi1 (YADS uses spi3 for the screen, i2c0, pwm1; and it disables spi2).
+ * - MOSI is P0.06 (pin D1). Nothing needs to be wired to it. If you have
+ *   something connected there, change the pin number below.
+ * - chain-length is irrelevant: the halves use their own strips.
+ */
+&pinctrl {
+    led_spi_default: led_spi_default {
+        group1 {
+            psels = <NRF_PSEL(SPIM_MOSI, 0, 6)>;
+        };
+    };
+
+    led_spi_sleep: led_spi_sleep {
+        group1 {
+            psels = <NRF_PSEL(SPIM_MOSI, 0, 6)>;
+            low-power-enable;
+        };
+    };
+};
+
+&spi1 {
+    compatible = "nordic,nrf-spim";
+    status = "okay";
+    pinctrl-0 = <&led_spi_default>;
+    pinctrl-1 = <&led_spi_sleep>;
+    pinctrl-names = "default", "sleep";
+
+    led_strip: ws2812@0 {
+        compatible = "worldsemi,ws2812-spi";
+        reg = <0>;
+        spi-max-frequency = <4000000>;
+        chain-length = <1>;
+        spi-one-frame = <0x70>;
+        spi-zero-frame = <0x40>;
+        color-mapping = <LED_COLOR_ID_GREEN
+                         LED_COLOR_ID_RED
+                         LED_COLOR_ID_BLUE>;
     };
 };
