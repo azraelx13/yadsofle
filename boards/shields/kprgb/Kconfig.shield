@@ -1,6 +1,0 @@
-# No whitespace after the comma or in the shield names!
-config SHIELD_KPRGB_LEFT
-    def_bool $(shields_list_contains,kprgb_left)
-
-config SHIELD_KPRGB_RIGHT
-    def_bool $(shields_list_contains,kprgb_right)

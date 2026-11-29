@@ -4,8 +4,6 @@ manifest:
       url-base: https://github.com/zmkfirmware
     - name: janpfischer
       url-base: https://github.com/janpfischer
-    - name: gudzpoz
-      url-base: https://github.com/gudzpoz
   projects:
     - name: zmk
       remote: zmkfirmware
@@ -14,9 +12,5 @@ manifest:
     - name: zmk-dongle-screen
       remote: janpfischer
       revision: upgrade-4.1
-    # RGB matrix. Once it works, pin this to a commit SHA instead of `main`.
-    - name: zmk-rgb-matrix
-      remote: gudzpoz
-      revision: main
   self:
     path: config
