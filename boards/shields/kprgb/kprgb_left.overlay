@@ -8,28 +8,33 @@
  *
  * It switches off ZMK's built-in underglow and uses zmk-rgb-matrix instead.
  *
- * !! LED positions are APPROXIMATE: 28 LEDs (the upstream chain-length) spread
- * along the bottom of the half. Replace with the real chain order if you
- * know it. The mapping length must equal the strip's chain-length (28).
+ * !! The LED order below is an ASSUMPTION: LED n sits under the n-th key of
+ * this half, in layout order (rows top to bottom, then the thumb keys). 29 keys
+ * per half, so chain-length is set to 29. If your real LED count or chain order
+ * differs, change chain-length and the list (one entry per LED, each entry is
+ * a key position 0-59 in the physical layout).
  */
+&led_strip {
+    chain-length = <29>;
+};
+
 / {
     chosen {
         /delete-property/ zmk,underglow;
     };
 
-    rgb_matrix: rgb-matrix {
+    /* The node name must be 8 characters or fewer (the module asserts it). */
+    rgb_matrix: kprgbm {
         compatible = "keypaw,rgb-matrix";
         #binding-cells = <2>;
         strip = <&led_strip>;
         physical-layout = <&sofle_physical_layout>;
         mapping = <
-            KP_RGB_NO_KEY(0, 520) KP_RGB_NO_KEY(21, 520) KP_RGB_NO_KEY(43, 520) KP_RGB_NO_KEY(64, 520)
-            KP_RGB_NO_KEY(86, 520) KP_RGB_NO_KEY(107, 520) KP_RGB_NO_KEY(129, 520) KP_RGB_NO_KEY(150, 520)
-            KP_RGB_NO_KEY(172, 520) KP_RGB_NO_KEY(193, 520) KP_RGB_NO_KEY(215, 520) KP_RGB_NO_KEY(236, 520)
-            KP_RGB_NO_KEY(258, 520) KP_RGB_NO_KEY(279, 520) KP_RGB_NO_KEY(301, 520) KP_RGB_NO_KEY(322, 520)
-            KP_RGB_NO_KEY(344, 520) KP_RGB_NO_KEY(365, 520) KP_RGB_NO_KEY(387, 520) KP_RGB_NO_KEY(408, 520)
-            KP_RGB_NO_KEY(430, 520) KP_RGB_NO_KEY(451, 520) KP_RGB_NO_KEY(473, 520) KP_RGB_NO_KEY(494, 520)
-            KP_RGB_NO_KEY(516, 520) KP_RGB_NO_KEY(537, 520) KP_RGB_NO_KEY(559, 520) KP_RGB_NO_KEY(580, 520)
+             0  1  2  3  4  5
+            12 13 14 15 16 17
+            24 25 26 27 28 29
+            36 37 38 39 40 41
+            50 51 52 53 54
         >;
     };
 };

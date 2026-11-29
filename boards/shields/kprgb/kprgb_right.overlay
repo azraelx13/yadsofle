@@ -8,28 +8,33 @@
  *
  * It switches off ZMK's built-in underglow and uses zmk-rgb-matrix instead.
  *
- * !! LED positions are APPROXIMATE: 28 LEDs (the upstream chain-length) spread
- * along the bottom of the half. Replace with the real chain order if you
- * know it. The mapping length must equal the strip's chain-length (28).
+ * !! The LED order below is an ASSUMPTION: LED n sits under the n-th key of
+ * this half, in layout order (rows top to bottom, then the thumb keys). 29 keys
+ * per half, so chain-length is set to 29. If your real LED count or chain order
+ * differs, change chain-length and the list (one entry per LED, each entry is
+ * a key position 0-59 in the physical layout).
  */
+&led_strip {
+    chain-length = <29>;
+};
+
 / {
     chosen {
         /delete-property/ zmk,underglow;
     };
 
-    rgb_matrix: rgb-matrix {
+    /* The node name must be 8 characters or fewer (the module asserts it). */
+    rgb_matrix: kprgbm {
         compatible = "keypaw,rgb-matrix";
         #binding-cells = <2>;
         strip = <&led_strip>;
         physical-layout = <&sofle_physical_layout>;
         mapping = <
-            KP_RGB_NO_KEY(900, 520) KP_RGB_NO_KEY(921, 520) KP_RGB_NO_KEY(943, 520) KP_RGB_NO_KEY(964, 520)
-            KP_RGB_NO_KEY(986, 520) KP_RGB_NO_KEY(1007, 520) KP_RGB_NO_KEY(1029, 520) KP_RGB_NO_KEY(1050, 520)
-            KP_RGB_NO_KEY(1072, 520) KP_RGB_NO_KEY(1093, 520) KP_RGB_NO_KEY(1115, 520) KP_RGB_NO_KEY(1136, 520)
-            KP_RGB_NO_KEY(1158, 520) KP_RGB_NO_KEY(1179, 520) KP_RGB_NO_KEY(1201, 520) KP_RGB_NO_KEY(1222, 520)
-            KP_RGB_NO_KEY(1244, 520) KP_RGB_NO_KEY(1265, 520) KP_RGB_NO_KEY(1287, 520) KP_RGB_NO_KEY(1308, 520)
-            KP_RGB_NO_KEY(1330, 520) KP_RGB_NO_KEY(1351, 520) KP_RGB_NO_KEY(1373, 520) KP_RGB_NO_KEY(1394, 520)
-            KP_RGB_NO_KEY(1416, 520) KP_RGB_NO_KEY(1437, 520) KP_RGB_NO_KEY(1459, 520) KP_RGB_NO_KEY(1480, 520)
+             6  7  8  9 10 11
+            18 19 20 21 22 23
+            30 31 32 33 34 35
+            44 45 46 47 48 49
+            55 56 57 58 59
         >;
     };
 };
