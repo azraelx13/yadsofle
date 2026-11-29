@@ -13,8 +13,8 @@ include:
     #
     # ZMK Studio: add once the base build works (also needs a physical layout
     # on the dongle):
-     snippet: studio-rpc-usb-uart
-     cmake-args: -DCONFIG_ZMK_STUDIO=y
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_STUDIO=y
 
   # Halves as peripherals
   - board: nice_nano@2.0.0//zmk
