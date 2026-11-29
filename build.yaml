@@ -7,14 +7,14 @@ include:
     cmake-args: -DCONFIG_ZMK_STUDIO=y
     artifact-name: softdong_dongle_screen
 
-  # Halves as peripherals. The extra softdong_rgb_* shield swaps ZMK's built-in
+  # Halves as peripherals. The extra kprgb_* shield swaps ZMK's built-in
   # underglow for zmk-rgb-matrix.
   - board: nice_nano@2.0.0//zmk
-    shield: sofle_left softdong_rgb_left
+    shield: sofle_left kprgb_left
     cmake-args: -DCONFIG_ZMK_SPLIT=y -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=n
     artifact-name: softdong_left
   - board: nice_nano@2.0.0//zmk
-    shield: sofle_right softdong_rgb_right
+    shield: sofle_right kprgb_right
     cmake-args: -DCONFIG_ZMK_SPLIT=y -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=n
     artifact-name: softdong_right
 
