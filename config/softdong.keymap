@@ -97,9 +97,9 @@
             display-name = "adjust";
             bindings = <
 &bt BT_CLR        &bt BT_SEL 0      &bt BT_SEL 1      &bt BT_SEL 2      &bt BT_SEL 3      &bt BT_SEL 4                         &none &none &none &none &none &none
-&ext_power EP_TOG &kprgb_ug RGB_HUD &kprgb_ug RGB_HUI &kprgb_ug RGB_SAD &kprgb_ug RGB_SAI &kprgb_ug RGB_EFF                    &none &none &none &none &none &none
-&none             &kprgb_ug RGB_BRD &kprgb_ug RGB_BRI &none             &none             &none                                &none &none &none &none &none &none
-&none             &none             &none             &none             &none             &none              &kprgb_ug RGB_TOG &none  &none &none &none &none &none &none
+&ext_power EP_TOG &kp rgb_ug RGB_HUD &kp rgb_ug RGB_HUI &kp rgb_ug RGB_SAD &kp rgb_ug RGB_SAI &kp rgb_ug RGB_EFF                    &none &none &none &none &none &none
+&none             &kp rgb_ug RGB_BRD &kp rgb_ug RGB_BRI &none             &none             &none                                &none &none &none &none &none &none
+&none             &none             &none             &none             &none             &none              &kp rgb_ug RGB_TOG &none  &none &none &none &none &none &none
                                     &none             &none             &none             &none              &none             &none  &none &none &none &none
             >;
         };
