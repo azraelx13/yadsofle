@@ -1,22 +1,20 @@
-# Dongle + Sofle Choc halves as peripherals.
-# Board names below are for current ZMK (main, Zephyr 4.x).
-# If you pin ZMK to v0.3.0 instead, use `nice_nano_v2` everywhere.
 ---
 include:
-  # Dongle (central) with the YADS screen
+  # Dongle (central) with the YADS screen + ZMK Studio
   - board: nice_nano@2.0.0//zmk
     shield: softdong dongle_screen
     snippet: studio-rpc-usb-uart
     cmake-args: -DCONFIG_ZMK_STUDIO=y
     artifact-name: softdong_dongle_screen
 
-  # Halves as peripherals
+  # Halves as peripherals. The extra softdong_rgb_* shield swaps ZMK's built-in
+  # underglow for zmk-rgb-matrix.
   - board: nice_nano@2.0.0//zmk
-    shield: sofle_left
+    shield: sofle_left softdong_rgb_left
     cmake-args: -DCONFIG_ZMK_SPLIT=y -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=n
     artifact-name: softdong_left
   - board: nice_nano@2.0.0//zmk
-    shield: sofle_right
+    shield: sofle_right softdong_rgb_right
     cmake-args: -DCONFIG_ZMK_SPLIT=y -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=n
     artifact-name: softdong_right
 

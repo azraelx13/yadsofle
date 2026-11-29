@@ -1,0 +1,44 @@
+/*
+ * RGB effects. MUST be identical on the dongle and both halves: an effect is
+ * identified by its position in this list, so a different set or order
+ * desyncs the parts. Included by softdong.overlay and the two rgb shields.
+ */
+/ {
+    behaviors {
+        kprgb: kprgb {
+            compatible = "keypaw,behavior-rgb-matrix";
+            #binding-cells = <2>;
+            initial-effect = <0>;
+
+            fx_solid: fx_solid {
+                compatible = "keypaw,rgb-matrix-solid";
+                #binding-cells = <0>;
+                color = <0x0000FF>;
+            };
+            fx_breathe: fx_breathe {
+                compatible = "keypaw,rgb-matrix-breathe";
+                #binding-cells = <0>;
+                color = <0x0000FF>;
+                duration = <2400>;
+            };
+            fx_rainbow: fx_rainbow {
+                compatible = "keypaw,rgb-matrix-rainbow";
+                #binding-cells = <0>;
+                color = <0xFFFFFF>;
+                duration = <4000>;
+                basis = "x";
+                direction = "out";
+                palette = "rainbow";
+            };
+            fx_heatmap: fx_heatmap {
+                compatible = "keypaw,rgb-matrix-heatmap";
+                #binding-cells = <0>;
+                color = <0xFFFFFF>;
+                decrease-delay-ms = <25>;
+                spread = <150>;
+                area-limit = <16>;
+                increase-step = <32>;
+            };
+        };
+    };
+};

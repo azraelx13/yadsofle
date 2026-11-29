@@ -1,0 +1,34 @@
+#include <dt-bindings/keypaw/rgb_matrix.h>
+#include "softdong_layout.dtsi"
+#include "softdong_rgb_effects.dtsi"
+
+/*
+ * Extra shield for the left half: build it together with the upstream shield,
+ * e.g.  shield: sofle_left softdong_rgb_left
+ *
+ * It switches off ZMK's built-in underglow and uses zmk-rgb-matrix instead.
+ *
+ * !! LED positions are APPROXIMATE: 28 LEDs (the upstream chain-length) spread
+ * along the bottom of the half. Replace with the real chain order if you
+ * know it. The mapping length must equal the strip's chain-length (28).
+ */
+/ {
+    chosen {
+        /delete-property/ zmk,underglow;
+    };
+
+    rgb_matrix: rgb-matrix {
+        compatible = "keypaw,rgb-matrix";
+        strip = <&led_strip>;
+        physical-layout = <&sofle_physical_layout>;
+        mapping = <
+            KP_RGB_NO_KEY(0, 520) KP_RGB_NO_KEY(21, 520) KP_RGB_NO_KEY(43, 520) KP_RGB_NO_KEY(64, 520)
+            KP_RGB_NO_KEY(86, 520) KP_RGB_NO_KEY(107, 520) KP_RGB_NO_KEY(129, 520) KP_RGB_NO_KEY(150, 520)
+            KP_RGB_NO_KEY(172, 520) KP_RGB_NO_KEY(193, 520) KP_RGB_NO_KEY(215, 520) KP_RGB_NO_KEY(236, 520)
+            KP_RGB_NO_KEY(258, 520) KP_RGB_NO_KEY(279, 520) KP_RGB_NO_KEY(301, 520) KP_RGB_NO_KEY(322, 520)
+            KP_RGB_NO_KEY(344, 520) KP_RGB_NO_KEY(365, 520) KP_RGB_NO_KEY(387, 520) KP_RGB_NO_KEY(408, 520)
+            KP_RGB_NO_KEY(430, 520) KP_RGB_NO_KEY(451, 520) KP_RGB_NO_KEY(473, 520) KP_RGB_NO_KEY(494, 520)
+            KP_RGB_NO_KEY(516, 520) KP_RGB_NO_KEY(537, 520) KP_RGB_NO_KEY(559, 520) KP_RGB_NO_KEY(580, 520)
+        >;
+    };
+};
